@@ -749,3 +749,6 @@
 #define IDS_TARGET                     839
 #define IDS_TARGET_FORMAT              840
 #define IDS_PAGE_LEGACY                841
+#define IDS_APP_DARK_MODE              842
+#define IDS_APP_DARK_MODE_DESC         843
+#define IDS_APP_DARK_MODE_KEYWORDS     844

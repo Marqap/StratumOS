@@ -37,6 +37,19 @@ SetDarkMode(bool dark)
     BroadcastSetting(REACTOS_DWM_SETTINGS_KEY);
 }
 
+static bool
+AppsUseDarkMode()
+{
+    return ReadDword(HKEY_CURRENT_USER, PERSONALIZE_KEY, L"AppsUseLightTheme", 1) == 0;
+}
+
+static void
+SetAppsDarkMode(bool dark)
+{
+    if (WriteDword(HKEY_CURRENT_USER, PERSONALIZE_KEY, L"AppsUseLightTheme", dark ? 0 : 1))
+        BroadcastSetting(L"ImmersiveColorSet");
+}
+
 static void
 SetEffect(DWORD effect, bool on)
 {
@@ -64,6 +77,9 @@ BuildPersonalization(PageBuilder &page)
     page.Group(Str(IDS_APPEARANCE));
     page.Choice(Str(IDS_MODE), Str(IDS_MODE_DESC), L"dark_theme_20_regular", modes, dark ? 1 : 0,
                 [](int index) { SetDarkMode(index == 1); }).Keywords = Str(IDS_MODE_KEYWORDS);
+    page.Toggle(Str(IDS_APP_DARK_MODE), Str(IDS_APP_DARK_MODE_DESC), L"dark_theme_20_regular",
+                !page.Indexing && AppsUseDarkMode(), [](int on) { SetAppsDarkMode(on != 0); })
+        .Keywords = Str(IDS_APP_DARK_MODE_KEYWORDS);
     page.Toggle(Str(IDS_TRANSPARENCY), Str(IDS_TRANSPARENCY_DESC), L"window_apps_20_regular",
                 (effects & DWM_EFFECT_ACRYLIC) != 0, [](int on) { SetEffect(DWM_EFFECT_ACRYLIC, on != 0); });
 

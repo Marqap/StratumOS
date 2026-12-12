@@ -178,6 +178,14 @@ wWinMain(HINSTANCE hInstance,
             {
                 pszPage = argv[argi + 3];
             }
+#ifdef __REACTOS__
+            if (!lstrcmpiW(argv[argi + 1], L"Microsoft.Personalization"))
+            {
+                LocalFree(argv);
+                return (INT_PTR)ShellExecuteW(NULL, L"open", L"ms-settings:personalization", NULL, NULL,
+                                              SW_SHOWDEFAULT) > 32;
+            }
+#endif
             hr = OpenControlPanelItem(argv[argi + 1], pszPage);
         }
         LocalFree(argv);
